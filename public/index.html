@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#10111a">
+    <meta name="description" content="أنشئ مخطط فيديو يوتيوب بالذكاء الاصطناعي وصدّره كفيديو متحرك.">
+    <title>استوديو يوتيوب بالذكاء الاصطناعي</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="/" aria-label="استوديو">
+          <span class="brand-mark">▶</span>
+          <span>فيديو<span class="brand-accent">.ستوديو</span></span>
+        </a>
+        <div class="workspace-label">مساحة العمل</div>
+        <nav aria-label="التنقل الرئيسي">
+          <a class="nav-item active" href="#create"><span class="nav-icon">✦</span> إنشاء فيديو</a>
+          <a class="nav-item" href="#storyboard"><span class="nav-icon">▤</span> لوحة المشاهد</a>
+          <a class="nav-item" href="#export"><span class="nav-icon">↗</span> التصدير</a>
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="open-source-card">
+            <span class="opensource-icon">⌘</span>
+            <div><strong>مفتوح المصدر</strong><p>مشروعك، ومفاتيحك، وتحكمك.</p></div>
+          </div>
+          <a class="github-link" href="https://github.com/helal7469-commits/ai-youtube-video-creator" target="_blank" rel="noreferrer">
+            <span>⌁</span> عرض المشروع على GitHub <span class="external">↗</span>
+          </a>
+          <div class="version"><span class="status-dot"></span> نسخة تجريبية · 0.1.0</div>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div class="breadcrumb">مساحة العمل <span>/</span> <strong>فيديو جديد</strong></div>
+          <div class="topbar-actions">
+            <span class="local-badge"><span class="status-dot"></span><span id="connection-label">جاهز للعمل محلياً</span></span>
+            <button class="avatar" type="button" aria-label="ملف المستخدم">م</button>
+          </div>
+        </header>
+
+        <section class="welcome" id="create">
+          <div>
+            <div class="eyebrow"><span class="sparkle">✦</span> مساحة صناعة المحتوى</div>
+            <h1>فكرتك تستحق أن <span>تُشاهَد.</span></h1>
+            <p>من فكرة بسيطة إلى مخطط فيديو ومشهد متحرك — ابدأ من هنا.</p>
+          </div>
+          <div class="welcome-decoration" aria-hidden="true"><span>✳</span><i></i><b></b></div>
+        </section>
+
+        <div class="workspace-grid">
+          <section class="panel prompt-panel">
+            <div class="panel-heading">
+              <div class="heading-icon">✦</div>
+              <div><h2>ابدأ بفكرتك</h2><p>أخبرنا بما تريد أن يشاهده جمهورك</p></div>
+              <span class="step-number">01</span>
+            </div>
+            <form id="generator-form">
+              <label class="field-label" for="topic">عن ماذا سيكون الفيديو؟</label>
+              <textarea id="topic" name="topic" maxlength="500" required placeholder="مثال: كيف تبدأ بزراعة النباتات في المنزل حتى لو لم تكن لديك حديقة..."></textarea>
+              <div class="field-meta"><span>كن محدداً لتحصل على نتيجة أفضل</span><span id="topic-count">0 / 500</span></div>
+
+              <div class="form-row">
+                <div class="form-field">
+                  <label class="field-label" for="language">لغة الفيديو</label>
+                  <select id="language" name="language"><option value="Arabic">العربية</option><option value="English">English</option></select>
+                </div>
+                <div class="form-field">
+                  <label class="field-label" for="style">أسلوب المحتوى</label>
+                  <select id="style" name="style">
+                    <option>تعليمي ومبسط</option><option>قصة مشوقة</option><option>وثائقي</option><option>تحفيزي</option><option>مراجعة وتحليل</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-field">
+                  <label class="field-label" for="audience">الجمهور المستهدف</label>
+                  <input id="audience" name="audience" value="المبتدئون والمهتمون">
+                </div>
+                <div class="form-field">
+                  <label class="field-label" for="duration">المدة</label>
+                  <select id="duration" name="duration"><option value="15">15 ثانية · تجربة سريعة</option><option value="30">30 ثانية · قصير</option><option value="60" selected>60 ثانية · قصير</option><option value="120">دقيقتان</option><option value="300">5 دقائق</option></select>
+                </div>
+              </div>
+              <div id="form-error" class="form-error" role="alert" hidden></div>
+              <button class="primary-button" id="generate-button" type="submit">
+                <span class="button-sparkle">✦</span><span id="generate-label">أنشئ مخطط الفيديو</span><span class="button-arrow">←</span>
+              </button>
+              <div class="privacy-note"><span>♧</span> مفتاح الذكاء الاصطناعي يبقى على الخادم ولا يصل إلى المتصفح.</div>
+            </form>
+          </section>
+
+          <section class="panel preview-panel" id="storyboard">
+            <div class="panel-heading preview-heading">
+              <div class="heading-icon preview-icon">▧</div>
+              <div><h2>معاينة الفيديو</h2><p>تتحدث المعاينة مع كل مشهد</p></div>
+              <button class="format-button" id="format-button" type="button" aria-label="تغيير أبعاد الفيديو">9:16 <span>⌄</span></button>
+            </div>
+            <div class="preview-stage">
+              <div class="video-preview" id="video-preview">
+                <div class="preview-topline"><span class="preview-brand">فيديو.ستوديو</span><span class="preview-counter" id="preview-counter">01 / 03</span></div>
+                <div class="preview-art" aria-hidden="true"><span class="art-ring ring-one"></span><span class="art-ring ring-two"></span><span class="art-spark">✳</span></div>
+                <div class="preview-copy">
+                  <span class="preview-kicker">فكرة اليوم</span>
+                  <div class="preview-title" id="preview-title">كل بداية عظيمة<br>تبدأ بخطوة صغيرة</div>
+                  <span class="preview-caption" id="preview-caption">اصنع فرقاً، خطوة بعد خطوة</span>
+                </div>
+                <div class="preview-progress"><i id="preview-progress"></i></div>
+              </div>
+            </div>
+            <div class="preview-footer"><span><i class="live-dot"></i> معاينة مباشرة</span><span id="scene-count">3 مشاهد</span></div>
+            <div class="format-note">المعاينة تعرض رسوماً ونصوصاً متحركة — بلا صور أو تعليق صوتي في النسخة الحالية.</div>
+          </section>
+        </div>
+
+        <section class="panel storyboard-panel">
+          <div class="storyboard-header">
+            <div class="panel-heading">
+              <div class="heading-icon storyboard-icon">▤</div>
+              <div><h2>لوحة المشاهد</h2><p>راجع النص وعدّل المشاهد قبل التصدير</p></div>
+              <span class="scene-pill" id="scene-pill">3 مشاهد</span>
+            </div>
+            <button class="text-button" id="sample-button" type="button">↻ تحميل مثال</button>
+          </div>
+          <div class="scene-list" id="scene-list"></div>
+          <div class="storyboard-bottom">
+            <button class="add-scene-button" id="add-scene" type="button"><span>＋</span> إضافة مشهد</button>
+            <span class="storyboard-hint">التغييرات تُحفظ أثناء استخدامك للصفحة</span>
+          </div>
+        </section>
+
+        <section class="export-bar" id="export">
+          <div class="export-copy"><span class="export-icon">↗</span><div><strong>جاهز لصناعة الفيديو؟</strong><p>صدّر المشاهد كفيديو WebM متحرك على جهازك.</p></div></div>
+          <button class="export-button" id="export-button" type="button"><span>↓</span> تصدير الفيديو <span class="export-format">WEBM</span></button>
+          <a id="download-link" class="download-link" hidden>تنزيل الفيديو</a>
+        </section>
+
+        <footer>صُنع بشغف للمبدعين <span>✦</span><a href="https://github.com/helal7469-commits/ai-youtube-video-creator" target="_blank" rel="noreferrer">رخصة MIT · ساهم في المشروع</a></footer>
+      </main>
+    </div>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
