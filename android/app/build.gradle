@@ -9,11 +9,11 @@ def androidxEspressoCoreVersion = rootProject.ext.androidxEspressoCoreVersion
 
 android {
     namespace = "com.helal7469.aiyoutubestudio"
-    compileSdk = 36
+    compileSdk = 37
     defaultConfig {
         applicationId "com.helal7469.aiyoutubestudio"
         minSdkVersion rootProject.ext.minSdkVersion
-        targetSdkVersion 36
+        targetSdkVersion 37
         versionCode 1
         versionName "1.0"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
