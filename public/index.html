@@ -5,6 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#10111a">
     <meta name="description" content="أنشئ مخطط فيديو يوتيوب بالذكاء الاصطناعي وصدّره كفيديو متحرك.">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="فيديو ستوديو">
     <title>استوديو يوتيوب بالذكاء الاصطناعي</title>
     <link rel="icon" href="data:,">
     <link rel="stylesheet" href="/styles.css">
@@ -143,5 +148,10 @@
       </main>
     </div>
     <script type="module" src="/app.js"></script>
+    <script>
+      if ("serviceWorker" in navigator && location.protocol !== "capacitor:" && location.protocol !== "file:") {
+        navigator.serviceWorker.register("/sw.js").catch(() => {});
+      }
+    </script>
   </body>
 </html>

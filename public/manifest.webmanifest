@@ -1,0 +1,12 @@
+{
+  "name": "AI YouTube Studio",
+  "short_name": "فيديو ستوديو",
+  "description": "أنشئ مخطط فيديو يوتيوب بالذكاء الاصطناعي وصدّره كفيديو متحرك.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#10111a",
+  "theme_color": "#10111a",
+  "orientation": "portrait-primary",
+  "lang": "ar",
+  "dir": "rtl"
+}

@@ -44,6 +44,19 @@ Keep API keys private. Do not commit them or expose them in client-side code.
 npm test
 ```
 
+## Android APK
+
+The repository includes a Capacitor Android project. Build a debug APK locally:
+
+```sh
+npm install
+npm run android:build
+```
+
+The APK is written to `android/app/build/outputs/apk/debug/app-debug.apk`.
+
+An unsigned debug APK can also be built by GitHub Actions. Open **Actions → Build Android APK → Run workflow** in the repository, then download `app-debug` from the completed run's artifacts.
+
 ## License
 
 MIT
